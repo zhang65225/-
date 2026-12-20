@@ -1,0 +1,18 @@
+# 课程音频、导入的媒体和本地仿真输出
+/data/
+/results/
+*.mat
+*.wav
+*.mp3
+*.flac
+*.m4a
+# MATLAB 自动保存、工作区及个人配置
+*.asv
+*.m~
+*.autosave
+*.mex*
+slprj/
+*.slxc
+*.log
+Thumbs.db
+.DS_Store
