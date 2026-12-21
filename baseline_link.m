@@ -1,5 +1,5 @@
-function r = stage1(db)
-% STAGE1 单路 PCM → 2FSK → 实高斯白噪声 → 过零判决 → PCM 译码。
+function r = baseline_link(db)
+% BASELINE 单路 PCM → 2FSK → 实高斯白噪声 → 过零判决 → PCM 译码。
 % r.source 和 r.audio 为全长归一化音频，r.ber 按原始 PCM 比特统计。
 % r.tx、r.rx、r.bits、r.detected 和 r.count 仅保存开头 8 个码元。
 % 仿真入口，不作图，不播放。db 为 Eb/N0，单位 dB。

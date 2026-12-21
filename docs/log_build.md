@@ -1,0 +1,2 @@
+- 为方便独立复现实验，将四路接收对比改为 simulate_link、radio_config、compare_receivers 和 test_link，调制相位、分块与接收回归通过。
+- 将基础链路改用语义名称，保留 main 入口和本地注释，test_baseline 及 main(Inf) 全音频零误码通过。

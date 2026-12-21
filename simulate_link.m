@@ -1,10 +1,10 @@
-function r = stage2(db,mode,c,words)
-% STAGE2 单路 PCM 四组配对实验。例 r=stage2(12,'cpfsk')。
+function r = simulate_link(db,mode,c,words)
+% LINK 单路 PCM 四组配对实验。例 r=simulate_link(12,'cpfsk')。
 % audio 每列对应 A 原始、B 滤波、C 滞回、D 滤波加滞回。
 % 可选 words 为 M×16 符号幅值码；默认读完整课程数据。
 if nargin<1, db = Inf; end
 if nargin<2, mode = 'cpfsk'; end
-if nargin<3, c = config_stage2(); end
+if nargin<3, c = radio_config(); end
 root = fileparts(mfilename('fullpath'));
 addpath(genpath(fullfile(root,'src')));
 if nargin<4

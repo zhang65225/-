@@ -1,4 +1,4 @@
-function c = config_stage2()
+function c = radio_config()
 % 两种调制共用频率。高频码元结束时相位增加半周（模 2π），
 % 可区分逐码元复位与连续相位。理想过零次数 4 和 9，中点为 6.5。
 c = config();

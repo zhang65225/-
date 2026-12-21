@@ -1,9 +1,9 @@
-function r = main_stage2(db,mode)
-% MAIN_STAGE2 运行四组全长对比并输出各组音频，默认 CPFSK，12 dB。
+function r = compare_receivers(db,mode)
+% COMPARE_RECEIVERS 运行四组全长对比并输出各组音频，默认 CPFSK，12 dB。
 % 可通过 sound(.25*r.audio(:,2),r.c.fa) 低音量试听 B 组。
 if nargin<1, db = 12; end
 if nargin<2, mode = 'cpfsk'; end
-r = stage2(db,mode);
+r = simulate_link(db,mode);
 folder = fullfile(fileparts(mfilename('fullpath')),'results','audio');
 if ~isfolder(folder), mkdir(folder); end
 disp(table(r.c.groups.',r.errors.',r.ber.',r.p01.',r.p10.',...
@@ -13,7 +13,7 @@ for k = 1:4
     audiowrite(fullfile(folder,name),r.audio(:,k),r.c.fa);
 end
 % 逐列对齐前 8 个码元，圈出误判。四行计数采用相同坐标范围。
-figure('Color','w','Name','第二阶段');
+figure('Color','w','Name','收发对照');
 L = tiledlayout(6,1,'TileSpacing','tight','Padding','compact');
 title(L,sprintf('%s     E_b/N_0 = %g dB     （叉号表示误判）',upper(r.mode),db),'FontWeight','normal');
 labels = {'接收波形','滤波输出','A  过零','B  滤波＋过零','C  滞回','D  滤波＋滞回'};

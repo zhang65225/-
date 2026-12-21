@@ -1,8 +1,8 @@
-function test_stage2()
+function test_link()
 % 不依赖课程音频的测试，覆盖相位、滤波延迟、滞回保持及尾块。
 root = fileparts(fileparts(mfilename('fullpath')));
 addpath(root,genpath(fullfile(root,'src')));
-c = config_stage2();
+c = radio_config();
 b = [1 0 0 1 1 0];
 [x,p] = cpfsk_tx(b(1),c);
 assert(abs(p-pi)<1e-12);
@@ -21,12 +21,12 @@ assert(n==1 && q);
 w = reshape(mod((1:641*16).^2,17)<8,641,16);
 for mode = ["fsk","cpfsk"]
     c.block = 320;
-    r = stage2(Inf,mode,c,w);
+    r = simulate_link(Inf,mode,c,w);
     assert(all(r.errors==0) && all(r.audio==r.source,'all'));
     assert(isequal(r.count(1,:),4+5*double(r.bits)));
-    s = stage2(12,mode,c,w);
+    s = simulate_link(12,mode,c,w);
     c.block = 641;
-    u = stage2(12,mode,c,w);
+    u = simulate_link(12,mode,c,w);
     assert(isequal(s.audio,u.audio) && isequal(s.errors,u.errors));
     % 独立用整段卷积裁剪群延迟，验证滤波路径的逐比特对齐。
     bits = reshape(w.',1,[]);
@@ -36,7 +36,7 @@ for mode = ["fsk","cpfsk"]
     assert(isequal(s.audio(:,2),decode_pcm(reshape(zero_rx(z,c),16,[]).')));
 end
 c.H = 0;
-r = stage2(12,'cpfsk',c,w);
+r = simulate_link(12,'cpfsk',c,w);
 assert(isequal(r.audio(:,1:2),r.audio(:,3:4)));
-disp('STAGE2 PASS');
+disp('LINK PASS');
 end

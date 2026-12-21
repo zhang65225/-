@@ -1,5 +1,5 @@
-function fig = plot_stage1(r,db)
-% PLOT_STAGE1 展示前几个码元的判决过程和整段音频，复用已有仿真结果。
+function fig = plot_baseline(r,db)
+% PLOT_BASELINE 展示前几个码元的判决过程和整段音频，复用已有仿真结果。
 % 同类信号统一线型。误判用叉号标出，黑白打印时仍可识别。
 ink = [.08 .08 .08];
 err = [.60 .12 .09];
