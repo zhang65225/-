@@ -43,6 +43,12 @@ function experimentsTask(~)
 % 完整重算指标，运行时间取决于处理器，不自动覆盖参考值。
 addpath experiments tests
 run_comparison(); run_spacing(); run_tdm();
+% 在生成图形以前补全谱测量表，避免全新目录依赖旧的绘图输出。
+c = radio_config();
+modes = ["fsk"; "cpfsk"];
+width = [measure_spectrum(c,modes(1));measure_spectrum(c,modes(2))];
+writetable(table(modes,width,c.Rb./width,'VariableNames',{'Mode','BW99_Hz','BitsPerSecHz'}),...
+    fullfile('results','metrics','bandwidth.csv'));
 test_reference();
 end
 
