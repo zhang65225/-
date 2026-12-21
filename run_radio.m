@@ -14,10 +14,14 @@ capacity = 20; % 20 帧预缓冲，400 ms
 played = 0; underruns = 0; clock = []; line = []; stopped = false;
 levels = zeros(320*13,numel(opts.files)+1,2);
 if opts.play
-    format = javax.sound.sampled.AudioFormat(16000,16,1,true,false);
-    line = javax.sound.sampled.AudioSystem.getSourceDataLine(format);
-    closeLine = onCleanup(@()releaseLine(line));
-    line.open(format,int32(2*320*(capacity+2)));
+    try
+        format = javax.sound.sampled.AudioFormat(16000,16,1,true,false);
+        line = javax.sound.sampled.AudioSystem.getSourceDataLine(format);
+        closeLine = onCleanup(@()releaseLine(line));
+        line.open(format,int32(2*320*(capacity+2)));
+    catch err
+        error('radio:device','无法打开 16 kHz 声卡，请取消“实时播放”使用软件时钟。%s',err.message);
+    end
     capacity = min(capacity,floor(double(line.getBufferSize())/640));
     assert(capacity>=1,'Audio buffer smaller than 20 ms');
 end
@@ -28,9 +32,15 @@ r = transmit_audio(opts);
 % 正常结束时播放缓冲尾段，提前停止直接释放。尾段仍响应停止事件。
 if r.total>0 && ~stopped
     if isempty(clock), startClock(); end
-    while ~stopped && elapsedFrames()<r.total
+    % 仅在播放头连续两秒未前进时判停滞，不能把之前的计算抖动算作设备故障。
+    previous = elapsedFrames(); progress = tic;
+    while ~stopped && previous<r.total
         pause(.01); poll();
-        if toc(clock)>r.total*.02+2
+        if stopped, break; end
+        now = elapsedFrames();
+        if now>previous, progress = tic; end
+        previous = now;
+        if toc(progress)>2
             error('radio:clock','Playback clock stalled');
         end
     end

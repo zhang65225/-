@@ -73,6 +73,8 @@ for k = 1:total+delay
     if j==1 && delay, ms(j) = ms(j)+warm*1000; end
     if isfield(o,'consume')
         d = wave;
+        % 传输统计含填充位，界面明确区分尾帧的真实样值数。
+        d.validSamples = min(320,samples-(j-1)*320);
         d.source = source(rows,:); d.audio = audio(rows,:);
         d.channel = control.channel; d.original = control.original;
         d.db = noise(j); d.Fs = c.Fs; d.fa = c.fa; d.Rb = c.Rb;
